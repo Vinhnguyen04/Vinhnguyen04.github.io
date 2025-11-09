@@ -1,0 +1,534 @@
+/* ======== GLOBAL/RESET ======== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.7;
+    color: #333;
+    background-color: #f9f9f9; /* Light grey background */
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.logo img {
+    width: 70px; /* <-- Kích thước logo đã được cập nhật */
+    height: auto;  
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.fancy-title {
+    font-family: 'Dancing Script', cursive;
+    font-weight: 700;
+    color: #006400; /* Dark green from logo */
+    font-size: 1.5em; /* Make it larger */
+}
+
+main {
+    min-height: 60vh; /* Đảm bảo footer không bị đẩy lên quá cao */
+}
+
+/* ======== HEADER ======== */
+header {
+    background: #fff;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header nav ul {
+    display: flex;
+}
+
+header nav li {
+    margin-left: 30px;
+}
+
+header nav a {
+    font-weight: bold;
+    color: #555;
+    transition: color 0.3s;
+    padding-bottom: 5px;
+    border-bottom: 2px solid transparent;
+}
+
+header nav a:hover,
+header nav a.active {
+    color: #006400;
+    border-bottom-color: #006400;
+}
+
+/* ======== FOOTER ======== */
+footer {
+    background: #2b2b2b;
+    color: #ccc;
+    padding: 50px 0 30px;
+    margin-top: 50px; /* Space above footer */
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+}
+
+.footer-col h4 {
+    color: #fff;
+    margin-bottom: 20px;
+    font-size: 1.1em;
+    position: relative;
+    padding-bottom: 10px;
+
+}
+.footer-col h4::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 40px;
+    height: 2px;
+    background: #006400;
+}
+
+.footer-col p, .footer-col li {
+    font-size: 0.95em;
+    margin-bottom: 10px;
+    color: #bbb;
+}
+.footer-col p strong {
+    color: #fff;
+}
+.footer-col ul {
+    padding-left: 0;
+}
+.footer-col li a:hover {
+    color: #fff;
+}
+
+/* ======== HOMEPAGE: HERO ======== */
+.hero {
+    height: 75vh;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-align: center;
+    position: relative;
+}
+
+.hero::before { /* Dark overlay */
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* Lớp phủ tối, bạn có thể đổi 0.5 thành 0.3 để sáng hơn */
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 30px;
+    border-radius: 5px;
+}
+
+.hero h1.fancy-title {
+    font-size: 5em;
+    margin-bottom: 0;
+    color: #fff; /* Đảm bảo chữ "Xuân Thu" màu trắng */
+}
+
+.hero p {
+    font-size: 1.5em;
+    margin-bottom: 30px;
+}
+
+.cta-button {
+    background: #006400;
+    color: #fff;
+    padding: 14px 35px;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 1.1em;
+    transition: background 0.3s, transform 0.3s;
+}
+.cta-button:hover {
+    background: #004d00;
+    transform: translateY(-2px);
+}k
+
+/* ======== HOMEPAGE: PROJECTS ======== */
+.projects {
+    padding: 50px 0;
+    background: #fff;
+}
+.section-title {
+    text-align: center;
+    font-size: 2.2em;
+    font-weight: bold;
+    margin-bottom: 40px;
+    background: #006400;
+    color: #fff;
+    padding: 15px;
+}
+.section-title .fancy-title {
+    color: #fff;
+    font-size: 1.2em;
+    margin-right: 10px;
+}
+.project-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+.project-item img {
+    width: 100%;
+    display: block;
+    border: 1px solid #ddd;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
+    min-height: 300px; /* Giữ chiều cao tối thiểu cho ảnh dự án */
+    object-fit: cover; /* Đảm bảo ảnh lấp đầy khung mà không bị méo */
+}
+.project-item img:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+}
+
+/* ======== ABOUT PAGE ======== */
+.about-page {
+    background: #fff;
+    padding: 50px 0;
+}
+.page-title {
+    text-align: center;
+    font-size: 2.8em;
+    margin-bottom: 25px;
+}
+.page-title .fancy-title {
+    font-size: 1.2em;
+    margin-right: 10px;
+}
+.intro-text {
+    font-size: 1.1em;
+    text-align: center;
+    margin-bottom: 50px;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+    color: #555;
+    line-height: 1.8;
+}
+.about-columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 40px;
+}
+.column {
+    padding: 20px;
+    border: 1px solid #eee;
+    border-radius: 5px;
+    background: #fdfdfd;
+}
+.column h3 {
+    color: #006400;
+    font-size: 1.5em;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+.column p, .column ol {
+    text-align: justify;
+    color: #444;
+}
+.column ol {
+    padding-left: 25px;
+}
+.column li {
+    margin-bottom: 10px;
+    list-style-type: decimal;
+}
+.about-image {
+    margin-top: 40px;
+}
+.about-image img {
+    min-height: 400px; /* Giữ chiều cao tối thiểu */
+    object-fit: cover;
+    width: 100%;
+}
+
+/* ======== BLANK PAGES (Cho Giải pháp, Cẩm nang) ======== */
+.blank-page-content {
+    min-height: 40vh;
+    padding: 60px 0;
+    background: #fff;
+    text-align: center;
+    border: 1px solid #eee;
+    margin-top: 30px;
+}
+.blank-page-content h1 {
+    font-size: 2.5em;
+    color: #006400;
+    margin-bottom: 20px;
+}
+
+/* ======== CONTACT PAGE (MỚI) ======== */
+.contact-page-content {
+    min-height: 40vh;
+    padding: 40px 50px; /* Căn lề cho nội dung */
+    background: #fff;
+    border: 1px solid #eee;
+    margin: 30px auto;
+}
+.contact-page-content h2 {
+    font-size: 1.8em; /* Giống trong ảnh */
+    font-weight: 700;
+    color: #000;
+    margin-bottom: 30px;
+    text-transform: uppercase; /* "CONTACT" */
+}
+.contact-details {
+    list-style: none;
+    padding-left: 0;
+    font-size: 1.05em; /* Chữ to rõ ràng */
+    line-height: 2.2; /* Tăng khoảng cách dòng */
+    color: #333;
+}
+.contact-details li {
+    display: flex;
+    align-items: flex-start;
+}
+.contact-label {
+    display: inline-block;
+    width: 110px; /* Cố định độ rộng để dấu ":" thẳng hàng */
+    font-weight: 500; /* Dày hơn một chút */
+}
+.contact-value {
+    flex: 1; /* Phần nội dung chiếm hết phần còn lại */
+}
+.address-line-2 {
+    display: block; /* Dòng địa chỉ thứ 2 xuống hàng */
+    padding-left: 10px; /* Thụt vào 1 chút cho đẹp (bằng với dấu ": ") */
+}
+
+
+/* ======== RESPONSIVE ======== */
+@media (max-width: 768px) {
+    header .container {
+        flex-direction: column;
+        gap: 15px;
+    }
+    header nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+    header nav li {
+        margin-left: 15px;
+    }
+    .hero h1.fancy-title {
+        font-size: 3.5em;
+    }
+    .hero p {
+        font-size: 1.2em;
+    }
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+    .about-columns {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Responsive cho trang Contact */
+    .contact-details li {
+        flex-direction: column; /* Cho label và value xếp chồng lên nhau */
+        align-items: flex-start;
+        line-height: 1.7;
+        margin-bottom: 15px;
+    }
+    .contact-label {
+        width: auto;
+        font-weight: 700; /* In đậm label trên di động */
+    }
+    .contact-value {
+        padding-left: 0; /* Bỏ thụt lề */
+    }
+    .address-line-2 {
+        padding-left: 0;
+    }
+}
+/* ===== TRANG DỰ ÁN ===== */
+.projects-page {
+    padding: 40px 0 60px;
+    background-color: #ffffff;
+}
+
+.page-title {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 30px;
+    color: #189141; /* chữ Dự án màu xanh như hình */
+}
+
+/* Lưới 2 cột các card */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* Card */
+.project-card {
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* Dải ảnh trên */
+.project-photos {
+    display: flex;
+    width: 100%;
+    gap: 6px;
+}
+
+.project-photos img {
+    flex: 1;
+    width: 100%;
+    height: 160px;          /* chỉnh cao/thấp tùy ý */
+    object-fit: cover;
+}
+
+/* Khối xám chứa text */
+.project-info {
+    background: #e6e6e6;
+    padding: 10px 14px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #333;
+}
+
+/* Responsive: màn nhỏ < 768px thì xuống 1 cột */
+@media (max-width: 768px) {
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-photos img {
+        height: 140px;
+    }
+}
+/* --- Căn chỉnh Bố cục và Kích thước Ảnh --- */
+
+.projects .container {
+    max-width: 1200px; /* Điều chỉnh nếu cần */
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.project-grid {
+    display: grid;
+    /* Chia thành 4 cột bằng nhau cho màn hình lớn */
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 20px; /* Khoảng cách giữa các dự án */
+}
+
+.project-item {
+    position: relative; /* Quan trọng: Để button căn giữa theo project-item */
+    overflow: hidden;
+    /* Dùng padding-top để tạo tỷ lệ khung hình cố định cho ảnh */
+    /* Ví dụ: 100% cho hình vuông, 66.66% cho tỷ lệ 3:2, 56.25% cho 16:9 */
+    padding-top: 100%; /* Giả định ảnh vuông để 4 ảnh cân nhau tuyệt đối */
+    background-color: #f0f0f0; /* Màu nền dự phòng */
+}
+
+.project-item img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Đảm bảo ảnh phủ kín khung mà không bị méo */
+    transition: filter 0.3s ease;
+}
+
+/* --- Căn chỉnh Button vào giữa Ảnh --- */
+
+.project-item .cta-button {
+    /* Định vị button tuyệt đối so với project-item */
+    position: absolute; 
+    top: 50%; 
+    left: 50%;
+    /* Dùng transform để căn chính xác vào tâm */
+    transform: translate(-50%, -50%); 
+
+    /* Style cho button */
+    background-color: #337ab7; /* Màu sắc button */
+    color: white;
+    padding: 10px 20px;
+    text-align: center;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: bold;
+    z-index: 10;
+    cursor: pointer;
+
+    /* Thêm hiệu ứng hover (Tùy chọn: Ẩn/Hiện button) */
+    opacity: 0; 
+    transition: opacity 0.3s ease;
+}
+
+.project-item:hover img {
+    filter: brightness(0.6); /* Làm mờ ảnh khi hover */
+}
+
+.project-item:hover .cta-button {
+    opacity: 1; /* Hiện button khi hover */
+}
+
+/* --- Responsive cho Lưới Ảnh --- */
+
+@media (max-width: 992px) {
+    .project-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 cột trên tablet */
+    }
+}
+
+@media (max-width: 576px) {
+    .project-grid {
+        grid-template-columns: 1fr; /* 1 cột trên mobile */
+    }
+}
